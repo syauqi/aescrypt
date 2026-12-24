@@ -1,43 +1,43 @@
 # Aescrypt
 
-Aescrypt is a small website that encrypts and decrypts text with a password, using AES in the browser. It was made in 2023 as the final assignment for an Information Security course in Informatics at Universitas Siliwangi.
+Aescrypt adalah website kecil untuk enkripsi dan dekripsi pesan teks dengan password, memakai algoritma AES langsung di browser. Project ini dibuat pada 2023 sebagai tugas akhir mata kuliah Keamanan Informasi, Informatika, Universitas Siliwangi.
 
-![Preview of Aescrypt](https://github.com/syauqi/restawrant/assets/46257169/96204055-dbf7-4e19-ac1d-4a2d2ce8f449)
+![Tampilan Aescrypt](https://github.com/syauqi/restawrant/assets/46257169/96204055-dbf7-4e19-ac1d-4a2d2ce8f449)
 
-Live demo: https://aescrypt.netlify.app/
+Halaman demo: https://aescrypt.netlify.app/
 
-> **Do not use this for real secrets.** It is coursework. The encryption is set up in a weak way, as explained under "Known limits".
+> **Jangan pakai ini untuk data yang benar-benar rahasia.** Ini tugas kuliah. Pengaturan enkripsinya lemah, penjelasannya ada di bagian "Keterbatasan".
 
 ## Status
 
-This repo was archived in December 2026 and is read-only. The code was last changed in 2023. You can still clone or fork it, but it gets no fixes or updates.
+Repo ini diarsipkan pada Desember 2026 dan hanya bisa dibaca (read-only). Kodenya terakhir diubah pada 2023. Kamu masih bisa clone atau fork, tapi tidak ada perbaikan atau pembaruan lagi.
 
-## What it does
+## Fitur
 
-- Encrypts a text with a password and shows the result in a popup
-- Decrypts that result again with the same password
-- Copies the result to the clipboard with one button
+- Enkripsi pesan teks dengan password, hasilnya muncul di popup
+- Dekripsi hasil tersebut dengan password yang sama
+- Salin hasilnya ke clipboard dengan satu tombol
 
-The encryption runs in your browser. The code does not send your text or password to a server. The site text is in Indonesian.
+Proses enkripsinya berjalan di browser kamu. Kodenya tidak mengirim teks atau password kamu ke server. Teks di website ini memakai bahasa Indonesia.
 
-| File | Purpose |
+| File | Fungsi |
 | --- | --- |
-| `index.html` | Start page with links to the two tools |
-| `encrypt.html` | Turns text into ciphertext |
-| `decrypt.html` | Turns ciphertext back into text |
+| `index.html` | Halaman awal dengan link ke kedua fitur |
+| `encrypt.html` | Mengubah teks menjadi ciphertext |
+| `decrypt.html` | Mengubah ciphertext kembali menjadi teks |
 
-## Built with
+## Dibuat dengan
 
-- HTML and plain JavaScript
+- HTML dan Vanilla JavaScript
 - crypto-js 4.0.0
-- Tailwind CSS through the Play CDN, with no fixed version
-- Inter font
+- Tailwind CSS lewat Play CDN, tanpa versi yang dikunci
+- Font Inter
 
-The libraries and the font load from other servers, so you need an internet connection.
+Library dan font-nya dimuat dari server lain, jadi kamu butuh koneksi internet.
 
-## Run it locally
+## Cara menjalankan di komputer kamu
 
-You need Git, a web browser and a small local web server. The buttons on the start page use links that begin with `/`, so they do not work when you open `index.html` with a double-click.
+Yang perlu disiapkan: Git, web browser, dan web server lokal yang sederhana. Tombol di halaman awal memakai link yang diawali `/`, jadi tidak berfungsi kalau `index.html` dibuka dengan klik dua kali.
 
 ```bash
 git clone https://github.com/syauqi/aescrypt.git
@@ -45,61 +45,45 @@ cd aescrypt
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000 in your browser. On Windows the command may be `python` in place of `python3`. Start the server inside the `aescrypt` folder, or the links will point to the wrong place.
+Setelah itu buka http://localhost:8000 di browser. Di Windows, perintahnya bisa jadi `python`, bukan `python3`. Jalankan server dari dalam folder `aescrypt`, kalau tidak, link-nya akan mengarah ke tempat yang salah.
 
-Only the start page needs the server. You can also open `encrypt.html` or `decrypt.html` directly with a double-click.
+Yang butuh server hanya halaman awal. Kamu juga bisa langsung membuka `encrypt.html` atau `decrypt.html` dengan klik dua kali.
 
-If you do not have Python, any other static server is fine, for example the Live Server extension in Visual Studio Code.
+Kalau tidak punya Python, kamu bisa pakai static server lain, misalnya ekstensi Live Server di Visual Studio Code.
 
-## Known limits
+## Keterbatasan
 
-Security:
+Keamanan:
 
-- It uses AES in ECB mode. In this mode, equal blocks of text in a message give equal encrypted blocks, so patterns can show.
-- The key is made from the password with an old and fast method. This gives short or common passwords little protection.
-- Nothing checks if a message was changed after it was encrypted.
-- The password is visible while you type, and the page accepts an empty password.
-- The crypto-js project has been discontinued by its authors.
+- Aescrypt memakai AES dengan mode ECB. Di mode ini, blok teks yang sama dalam satu pesan menghasilkan blok terenkripsi yang sama, jadi polanya bisa terlihat.
+- Kuncinya dibuat dari password dengan metode lama yang cepat. Akibatnya, password yang pendek atau umum kurang terlindungi.
+- Tidak ada pengecekan apakah pesan diubah setelah dienkripsi.
+- Password terlihat saat kamu mengetik, dan halamannya menerima password kosong.
+- Project crypto-js sudah dihentikan oleh pembuatnya.
 
-For real use, look at the Web Crypto API that is built into browsers, with AES-GCM and a slow key method such as PBKDF2.
+Untuk kebutuhan sungguhan, pelajari Web Crypto API yang sudah ada di browser, dengan AES-GCM dan metode pembuatan kunci yang lambat seperti PBKDF2.
 
-Other:
+Lainnya:
 
-- A wrong password usually gives an empty result, or nothing happens. There is no error message.
-- The Tailwind Play CDN is meant for trying things out, not for live websites.
-- The "Lihat Artikel Ilmiah" link on the start page does not lead anywhere.
+- Kalau password salah, biasanya hasilnya kosong atau tidak terjadi apa-apa. Tidak ada pesan error.
+- Tailwind Play CDN ditujukan untuk coba-coba, bukan untuk website yang sudah live.
+- Link "Lihat Artikel Ilmiah" di halaman awal tidak mengarah ke mana pun.
 
-## Credits
+## Kredit
 
-- [crypto-js](https://github.com/brix/crypto-js) for the AES code
-- [Tailwind CSS](https://tailwindcss.com/) for the styling
-- [Heroicons](https://heroicons.com/) for the arrow icon
-- [Inter](https://rsms.me/inter/) for the font
+- [crypto-js](https://github.com/brix/crypto-js) untuk kode AES
+- [Tailwind CSS](https://tailwindcss.com/) untuk tampilan
+- [Heroicons](https://heroicons.com/) untuk ikon panah
+- [Inter](https://rsms.me/inter/) untuk font
 
-## Support
+## Dukungan
 
-If this project helped you, you can support the author on Trakteer.
+Kalau project ini membantu kamu, kamu bisa mendukung saya di Trakteer.
 
-<a href="https://trakteer.id/syaufy" target="_blank"><img src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" alt="Support on Trakteer"></a>
+<a href="https://trakteer.id/syaufy" target="_blank"><img src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" alt="Trakteer Saya"></a>
 
-## License
+## Lisensi
 
 Copyright (c) 2023 Syauqizaidan Khairan Khalaf.
 
-The code written for this project is under the [MIT licence](LICENSE). The libraries, the icon and the font keep their own licences.
-
-## Ringkasan (Bahasa Indonesia)
-
-Aescrypt adalah website kecil untuk mengenkripsi dan mendekripsi teks dengan password, memakai algoritma AES di browser. Website ini dibuat pada 2023 sebagai tugas akhir mata kuliah Keamanan Informasi, Informatika, Universitas Siliwangi.
-
-**Status:** repo ini diarsipkan pada Desember 2026 dan hanya bisa dibaca. Kamu masih bisa clone atau fork, tetapi tidak ada perbaikan atau pembaruan lagi.
-
-**Penting:** jangan pakai untuk data yang benar-benar rahasia. Ini tugas kuliah, dan cara enkripsinya lemah (mode ECB dan pembuatan kunci cara lama).
-
-**Cara menjalankan:**
-
-1. Clone repo ini, lalu masuk ke folder `aescrypt`.
-2. Jalankan `python3 -m http.server 8000`. Di Windows perintahnya bisa `python -m http.server 8000`.
-3. Buka http://localhost:8000 di browser.
-
-Jangan hanya klik dua kali `index.html`, karena tombol di halaman awal tidak akan berfungsi. Kalau tidak mau memakai server, buka langsung `encrypt.html` atau `decrypt.html`. Kamu juga bisa memakai ekstensi Live Server di Visual Studio Code. Koneksi internet tetap diperlukan.
+Kode yang ditulis untuk project ini memakai [lisensi MIT](LICENSE). Library, ikon, dan font tetap mengikuti lisensi masing-masing.
